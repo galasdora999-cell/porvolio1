@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Портфоліо — Твоє ім'я</title>
+  <style>
+    /* ========== БАЗОВИЙ СТИЛЬ ========== */
+    :root{
+      --bg: #0f1724;
+      --card: #0b1220;
+      --muted: #9aa4b2;
+      --accent: #7c5cff;
+      --glass: rgba(255,255,255,0.04);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      background:
+        radial-gradient(800px 400px at 10% 10%, rgba(124,92,255,0.08), transparent 8%),
+        radial-gradient(600px 300px at 90% 90%, rgba(0,200,255,0.03), transparent 8%),
+        var(--bg);
+      color:#e6eef6;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+      padding:32px;
+    }
+
+    /* ========== КОНТЕЙНЕР ========== */
+    .wrap{
+      max-width:1100px;
+      margin:0 auto;
+      display:grid;
+      grid-template-columns: 1fr;
+      gap:28px;
+    }
+
+    header{
+      display:flex;
+      gap:20px;
+      align-items:center;
+      justify-content:space-between;
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
+      padding:18px;
+      border-radius:14px;
+      box-shadow: 0 6px 18px rgba(2,6,23,0.6);
+      border: 1px solid rgba(255,255,255,0.03);
+    }
+
+    .branding{
+      display:flex;
+      gap:14px;
+      align-items:center;
+    }
+    .avatar{
+      width:64px;
+      height:64px;
+      border-radius:12px;
+      background:linear-gradient(135deg,#7c5cff,#4cc9f0);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-weight:700;
+      font-size:20px;
+      color:white;
+      box-shadow: 0 6px 18px rgba(124,92,255,0.12), inset 0 -6px 18px rgba(255,255,255,0.03);
+    }
+    .title{
+      display:flex;
+      flex-direction:column;
+    }
+    .title .name{font-size:18px; font-weight:700}
+    .title .role{font-size:13px; color:var(--muted)}
+
+    nav{display:flex; gap:10px; align-items:center;}
+    .btn{
+      background:var(--accent);
+      padding:10px 14px;
+      border-radius:10px;
+      color:white;
+      text-decoration:none;
+      font-weight:600;
+      border: none;
+      cursor:pointer;
+      transition:transform .12s ease, box-shadow .12s ease;
+      box-shadow: 0 8px 20px rgba(124,92,255,0.12);
+    }
+    .btn.secondary{
+      background:transparent;
+      border:1px solid rgba(255,255,255,0.06);
+      color:var(--muted);
+      box-shadow:none;
+      font-weight:600;
+    }
+    .btn:hover{ transform:translateY(-3px) }
+
+    /* ========== HERO ========== */
+    .hero{
+      background: linear-gradient(90deg, rgba(255,255,255,0.02), transparent);
+      padding:28px;
+      border-radius:14px;
+      display:flex;
+      flex-wrap:wrap;
+      gap:18px;
+      align-items:center;
+      justify-content:space-between;
+    }
+    .hero-left{max-width:64%}
+    .hero h1{margin:0 0 8px; font-size:28px}
+    .hero p{margin:0; color:var(--muted)}
+
+    .socials{display:flex; gap:10px; margin-top:12px}
+    .chip{
+      padding:8px 10px;
+      border-radius:10px;
+      background:var(--glass);
+      color:var(--muted);
+      font-size:13px;
+    }
+
+    /* ========== ПРОЕКТИ ========== */
+    .projects{
+      display:grid;
+      gap:18px;
+      grid-template-columns: repeat(auto-fill,minmax(260px,1fr));
+    }
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,0.01), transparent);
+      border-radius:12px;
+      padding:14px;
+      border:1px solid rgba(255,255,255,0.03);
+      box-shadow: 0 8px 18px rgba(2,6,23,0.6);
+      display:flex;
+      flex-direction:column;
+      gap:8px;
+      min-height:160px;
+    }
+    .card .thumb{
+      height:120px;
+      border-radius:8px;
+      background-size:cover;
+      background-position:center;
+      box-shadow: inset 0 -12px 30px rgba(0,0,0,0.25);
+    }
+    .card .meta{display:flex; align-items:center; justify-content:space-between; gap:8px}
+    .card h3{margin:8px 0 0; font-size:16px}
+    .card p{margin:6px 0 0; color:var(--muted); font-size:14px}
+
+    .card .actions{
+      margin-top:auto;
+      display:flex;
+      gap:10px;
+      align-items:center;
+    }
+
+    .view-btn{
+      padding:8px 12px;
+      border-radius:10px;
+      background:transparent;
+      border:1px solid rgba(255,255,255,0.06);
+      color:var(--muted);
+      text-decoration:none;
+      font-weight:600;
+      cursor:pointer;
+    }
+
+    .tag{ font-size:12px; color:var(--muted) }
+
+    /* ========== ФІЛЬТР / ПОШУК ========== */
+    .controls{
+      display:flex;
+      gap:12px;
+      align-items:center;
+      flex-wrap:wrap;
+    }
+    .search{
+      display:flex;
+      gap:8px;
+      align-items:center;
+      background:var(--glass);
+      padding:8px 10px;
+      border-radius:10px;
+    }
+    .search input{
+      background:transparent;
+      border:0;
+      color:inherit;
+      outline:none;
+      font-size:14px;
+      width:220px;
+    }
+    .select{
+      background:transparent;
+      border:1px solid rgba(255,255,255,0.04);
+      color:var(--muted);
+      padding:8px 10px;
+      border-radius:10px;
+      font-size:14px;
+    }
+
+    /* ========== МОДАЛ ДЛЯ ПРОПОЗИЦІЙ ========== */
+    .modal-backdrop{
+      position:fixed;
+      inset:0;
+      display:none;
+      align-items:center;
+      justify-content:center;
+      background:rgba(2,6,23,0.6);
+      z-index:60;
+    }
+    .modal{
+      background:linear-gradient(180deg, #071026, #071229);
+      padding:18px;
+      border-radius:12px;
+      max-width:720px;
+      width:92%;
+      border:1px solid rgba(255,255,255,0.04);
+      box-shadow: 0 18px 50px rgba(2,6,23,0.8);
+    }
+    .modal h2{margin:0 0 6px}
+    .modal p{color:var(--muted); margin:0 0 12px}
+    .close{
+      background:transparent;
+      border:0;
+      color:var(--muted);
+      font-size:18px;
+      cursor:pointer;
+    }
+
+    /* ========== FOOTER ========== */
+    footer{
+      color:var(--muted);
+      font-size:13px;
+      text-align:center;
+      padding:12px;
+    }
+
+    /* ========== RESPONSIVE ========== */
+    @media (max-width:880px){
+      .hero-left{max-width:100%}
+      .avatar{width:56px;height:56px}
+      .title .name{font-size:16px}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="branding">
+        <div class="avatar" aria-hidden="true">Д</div>
+        <div class="title">
+          <div class="name">Дора Галаc</div>
+          <div class="role">Frontend розробниця • авторка контенту</div>
+        </div>
+      </div>
+
+      <nav>
+        <a class="btn" href="#projects">Проєкти</a>
+        <button class="btn secondary" id="contactBtn">Зв'язатись</button>
+      </nav>
+    </header>
+
+    <section class="hero" id="hero">
+      <div class="hero-left">
+        <h1>Привіт — я Дора. Роблю інтерфейси та невеликі ігри.</h1>
+        <p>Тут зібрані мої найкращі роботи: сайти, ігри, експерименти. Клікни «Подивитися», щоб перейти до проєкту.</p>
+        <div class="socials" aria-hidden="false">
+          <span class="chip">HTML</span>
+          <span class="chip">CSS</span>
+          <span class="chip">JavaScript</span>
+          <span class="chip">Canvas</span>
+        </div>
+      </div>
+
+      <div style="min-width:220px; text-align:right;">
+        <div class="chip" style="font-weight:700">Готова до нових проєктів</div>
+        <div style="margin-top:12px;color:var(--muted)">Місто: Київ • Доступна для фрілансу</div>
+      </div>
+    </section>
+
+    <section>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px">
+        <h2 id="projects" style="margin:0">Мої проєкти</h2>
+        <div class="controls">
+          <div class="search" role="search" aria-label="Пошук проєктів">
+            🔎 <input id="searchInput" placeholder="Пошук (назва, тег)..." />
+          </div>
+          <select id="filterTag" class="select" aria-label="Фільтр по тегу">
+            <option value="">Всі теги</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="projects" id="projectsGrid">
+        <!-- Проєкти підвантажаться скриптом -->
+      </div>
+    </section>
+
+    <footer>
+      © <span id="year"></span> Дора Галас • Робота з HTML/CSS/JS — весь код в одному файлі.
+    </footer>
+  </div>
+
+  <!-- МОДАЛ -->
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal" role="document">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <div>
+          <h2 id="modalTitle">Проєкт</h2>
+          <p id="modalDesc">Опис проєкту...</p>
+        </div>
+        <div>
+          <button class="close" id="modalClose" aria-label="Закрити">✕</button>
+        </div>
+      </div>
+      <div style="margin-top:12px; display:flex; gap:10px; justify-content:flex-end">
+        <a id="modalView" class="btn" target="_blank" rel="noopener">Відкрити проєкт</a>
+        <button class="btn secondary" id="modalDemo">Демо локально</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ========== ДАНІ ПРОЄКТІВ ========== */
+    const projects = [
+      {
+        id: "p1",
+        title: "сонячна система",
+        desc: "Сонячна система — це неймовірний світ планет, супутників, астероїдів і комет, що обертаються навколо яскравої зірки — Сонця. Кожна планета має свій характер: від розпеченого Меркурія до крижаного Нептуна.",
+        thumb: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='800' height='400'><rect width='100%' height='100%' fill='%230b1220' /><text x='50%' y='55%' fill='%23fff' font-size='28' font-family='Arial' text-anchor='middle'>Portfolio</text></svg>",
+        url: "https://galasdora999-cell.github.io/site2/",
+        tags: ["UI","HTML","CSS","JS"]
+      },
+      {
+        id: "p2",
+        title: "Mini Tetris",
+        desc: "Реалізація класичного Тетрісу на чистому JS та canvas.",
+        thumb: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='800' height='400'><rect width='100%' height='100%' fill='%2312101a' /><text x='50%' y='55%' fill='%23fff' font-size='28' font-family='Arial' text-anchor='middle'>Tetris</text></svg>",
+        url: "https://galasdora999-cell.github.io/project3/",
+        tags: ["Game","Canvas","JS"]
+      },
+      {
+        id: "p3",
+        title: "Snake",
+        desc: "Snake Game — сучасна версія легендарної класики.Мінімалістичний дизайн, плавна анімація та поступове ускладнення роблять гру динамічною та цікавою.",
+        thumb: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='800' height='400'><rect width='100%' height='100%' fill='%230b2030' /><text x='50%' y='55%' fill='%23fff' font-size='28' font-family='Arial' text-anchor='middle'>Fruit Catcher</text></svg>",
+        url: "https://galasdora999-cell.github.io/project-1-/",
+        tags: ["Game","JS"]
+      },
+      {
+        id: "p4",
+        title: "Ping-Pong",
+        desc: "Ping Pong Game — сучасна інтерпретація легендарної аркади.Мінімалістичний дизайн, плавна фізика руху м’яча та система підрахунку очок створюють захопливий геймплей.",
+        thumb: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='800' height='400'><rect width='100%' height='100%' fill='%2312262a' /><text x='50%' y='55%' fill='%23fff' font-size='28' font-family='Arial' text-anchor='middle'>API Project</text></svg>",
+        url: " https://galasdora999-cell.github.io/project2/",
+        tags: ["API","Visualization","JS"]
+      }
+    ];
+
+    /* ========== ІНІЦІАЛІЗАЦІЯ ========== */
+    const projectsGrid = document.getElementById('projectsGrid');
+    const filterTag = document.getElementById('filterTag');
+    const searchInput = document.getElementById('searchInput');
+    const modalBackdrop = document.getElementById('modalBackdrop');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalDesc = document.getElementById('modalDesc');
+    const modalView = document.getElementById('modalView');
+    const modalDemo = document.getElementById('modalDemo');
+    const modalClose = document.getElementById('modalClose');
+    const contactBtn = document.getElementById('contactBtn');
+    const yearSpan = document.getElementById('year');
+
+    yearSpan.textContent = new Date().getFullYear();
+
+    // Побудова списку унікальних тегів
+    const uniqueTags = Array.from(new Set(projects.flatMap(p => p.tags))).sort();
+    uniqueTags.forEach(t => {
+      const opt = document.createElement('option');
+      opt.value = t;
+      opt.textContent = t;
+      filterTag.appendChild(opt);
+    });
+
+    function renderProjects(list){
+      projectsGrid.innerHTML = '';
+      if(list.length === 0){
+        projectsGrid.innerHTML = '<div style="color:var(--muted)">Нічого не знайдено за вашим запитом.</div>';
+        return;
+      }
+      list.forEach(p => {
+        const card = document.createElement('article');
+        card.className = 'card';
+        card.setAttribute('aria-labelledby', 'title-'+p.id);
+        card.innerHTML = `
+          <div class="thumb" style="background-image:url('${p.thumb}');" role="img" aria-label="${p.title} превʼю"></div>
+          <div class="meta">
+            <div class="tag">${p.tags.join(' • ')}</div>
+            <div style="font-size:13px;color:var(--muted)">#${p.id}</div>
+          </div>
+          <h3 id="title-${p.id}">${p.title}</h3>
+          <p>${p.desc}</p>
+          <div class="actions">
+            <a class="view-btn" href="${p.url}" target="_blank" rel="noopener">Подивитись</a>
+            <button class="view-btn" data-id="${p.id}" aria-haspopup="dialog">Деталі</button>
+          </div>
+        `;
+        projectsGrid.appendChild(card);
+      });
+    }
+
+    // початковий рендер
+    renderProjects(projects);
+
+    /* ========== ФІЛЬТРАЦІЯ ТА ПОШУК ========== */
+    function applyFilters(){
+      const q = searchInput.value.trim().toLowerCase();
+      const tag = filterTag.value;
+      const filtered = projects.filter(p => {
+        const matchesQ = q === '' || p.title.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q) || p.tags.join(' ').toLowerCase().includes(q);
+        const matchesTag = tag === '' || p.tags.includes(tag);
+        return matchesQ && matchesTag;
+      });
+      renderProjects(filtered);
+    }
+
+    searchInput.addEventListener('input', applyFilters);
+    filterTag.addEventListener('change', applyFilters);
+
+    /* ========== МОДАЛ ========== */
+    projectsGrid.addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-id]');
+      if(!btn) return;
+      const id = btn.getAttribute('data-id');
+      const p = projects.find(x => x.id === id);
+      if(!p) return;
+      openModal(p);
+    });
+
+    function openModal(p){
+      modalTitle.textContent = p.title;
+      modalDesc.textContent = p.desc;
+      modalView.href = p.url;
+      modalDemo.onclick = () => {
+        // демонстраційна дія: відкриває нову вкладку з посиланням
+        window.open(p.url, '_blank', 'noopener');
+      };
+      modalBackdrop.style.display = 'flex';
+      modalBackdrop.setAttribute('aria-hidden','false');
+    }
+
+    function closeModal(){
+      modalBackdrop.style.display = 'none';
+      modalBackdrop.setAttribute('aria-hidden','true');
+    }
+
+    modalClose.addEventListener('click', closeModal);
+    modalBackdrop.addEventListener('click', (e) => {
+      if(e.target === modalBackdrop) closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if(e.key === 'Escape') closeModal();
+    });
+
+    /* ========== CONTACT BUTTON ========== */
+    contactBtn.addEventListener('click', () => {
+      const subject = encodeURIComponent('Співпраця / проєкт');
+      const body = encodeURIComponent('Привіт, хочу обговорити проєкт...');
+      window.location.href = `mailto:youremail@example.com?subject=${subject}&body=${body}`;
+    });
+
+    /* ========== КОРИСНІ ФІЧІ ========== */
+    // приклад: якщо потрібен попередній фільтр з URL (?tag=Game&q=tetris)
+    (function applyQueryFromURL(){
+      const params = new URLSearchParams(location.search);
+      const q = params.get('q');
+      const tag = params.get('tag');
+      if(q){ searchInput.value = q; }
+      if(tag){
+        const exists = Array.from(filterTag.options).some(o => o.value === tag);
+        if(exists) filterTag.value = tag;
+      }
+      if(q || tag) applyFilters();
+    })();
+
+    // Респонсивний фокус (невеликий UX)
+    searchInput.addEventListener('keydown', (e) => {
+      if(e.key === 'Enter') applyFilters();
+    });
+  </script>
+</body>
+</html>
